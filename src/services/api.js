@@ -1,19 +1,7 @@
 import { dbService } from './db';
 
-// Computer LAN Wi-Fi IP address for cross-device access (Mobile phones on same Wi-Fi)
-const getApiBaseUrl = () => {
-  if (typeof window !== 'undefined') {
-    const hostname = window.location.hostname;
-    // If accessing via local IP directly
-    if (hostname !== 'localhost' && hostname !== '127.0.0.1' && !hostname.endsWith('.github.io')) {
-      return `http://${hostname}:5000/api`;
-    }
-  }
-  // Default computer Wi-Fi IP address
-  return 'http://192.168.1.11:5000/api';
-};
-
-const API_BASE_URL = getApiBaseUrl();
+// Render Cloud Backend HTTPS API URL
+const API_BASE_URL = 'https://web-btvn-api.onrender.com/api';
 
 export const apiService = {
   // Check if MySQL Backend Server is running
@@ -26,7 +14,7 @@ export const apiService = {
       }
     } catch {}
 
-    // Retry localhost fallback
+    // Fallback local check
     try {
       const res = await fetch(`http://localhost:5000/api/health`);
       if (res.ok) {

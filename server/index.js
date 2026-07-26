@@ -9,6 +9,11 @@ app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
+// Root Route
+app.get('/', (req, res) => {
+  res.json({ status: 'OK', message: 'Math BTVN MySQL Backend Express Server is running smoothly!' });
+});
+
 // Health Check
 app.get('/api/health', async (req, res) => {
   try {

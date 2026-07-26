@@ -304,7 +304,7 @@ export default function AdminView({
                 {activeClass?.name || 'Chưa chọn lớp'}
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                Giáo viên phụ trách: <strong>{activeClass?.teacherName}</strong> | Mã/ID Lớp: <strong>{activeClass?.code}</strong>
+                Giáo viên phụ trách: <strong>{activeClass?.teacherName}</strong> | Mã/ID Lớp (6 số): <strong>{activeClass?.code}</strong>
               </Typography>
             </Box>
           </Box>
@@ -731,8 +731,8 @@ export default function AdminView({
               autoFocus
             />
             <TextField
-              label="Mã / ID Lớp Học (VD: MATH12-A3)"
-              placeholder="Để trống sẽ tự động tạo mã"
+              label="Mã / ID Lớp Học (6 Chữ Số, VD: 839201)"
+              placeholder="Để trống sẽ tự động khởi tạo mã 6 số"
               fullWidth
               value={newClassCode}
               onChange={(e) => setNewClassCode(e.target.value)}

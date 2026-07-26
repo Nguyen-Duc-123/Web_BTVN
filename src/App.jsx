@@ -7,7 +7,7 @@ import AdminView from './components/AdminView';
 import StudentView from './components/StudentView';
 import LoginView from './components/LoginView';
 
-// Helper to generate unique 6-digit numeric Student ID
+// Helper to generate unique 6-digit numeric Student ID & Class Code
 const generate6DigitCode = () => {
   return Math.floor(100000 + Math.random() * 900000).toString();
 };
@@ -65,7 +65,7 @@ export default function App() {
     dbService.removeAuthUser();
   };
 
-  // Handle New Account Registration
+  // Handle New Account Registration with permanent Database persistence
   const handleRegister = ({ fullName, username, password, role }) => {
     const avatarColor = ['#1a73e8', '#e91e63', '#9c27b0', '#2e7d32', '#ff9800'][Math.floor(Math.random() * 5)];
     let studentId = null;
@@ -113,7 +113,7 @@ export default function App() {
 
     const updatedUsers = [newUserObj, ...users];
 
-    // Save to Database (localStorage)
+    // Save permanently to Database (localStorage)
     setUsers(updatedUsers);
     dbService.saveUsers(updatedUsers);
 
@@ -128,16 +128,16 @@ export default function App() {
     return newUserObj;
   };
 
-  // Student Handler: Join Class by Class Code / ID
+  // Student Handler: Join Class by 6-digit Class Code / ID
   const handleJoinClassByCode = (classCodeInput) => {
     if (!currentUser || currentUser.role !== 'STUDENT') return { success: false, message: 'Bạn không có quyền học sinh!' };
 
     const targetClass = classes.find(
-      (c) => c.code.toLowerCase() === classCodeInput.trim().toLowerCase() || c.id.toLowerCase() === classCodeInput.trim().toLowerCase()
+      (c) => c.code.toString().trim() === classCodeInput.trim() || c.id.toLowerCase() === classCodeInput.trim().toLowerCase()
     );
 
     if (!targetClass) {
-      return { success: false, message: `Không tìm thấy Lớp Học nào có ID/Mã "${classCodeInput}"!` };
+      return { success: false, message: `Không tìm thấy Lớp Học nào có Mã 6 số "${classCodeInput}"!` };
     }
 
     const studentId = currentUser.studentId;
@@ -199,13 +199,14 @@ export default function App() {
     return { success: true, student: targetStudent };
   };
 
-  // Admin Handler: Create Class
+  // Admin Handler: Create Class with 6-digit numeric Code
   const handleCreateClass = ({ name, code, teacherName }) => {
     const newClassId = `class-${Date.now()}`;
+    const newClassCode = code && /^\d{6}$/.test(code.trim()) ? code.trim() : generate6DigitCode();
     const newClass = {
       id: newClassId,
       name,
-      code: code || `MATH12-${Math.floor(10 + Math.random() * 90)}`,
+      code: newClassCode,
       teacherName: teacherName || currentUser?.fullName || 'Thầy Nguyễn Đức',
       studentIds: [],
     };

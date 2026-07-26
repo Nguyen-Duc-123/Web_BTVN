@@ -10,14 +10,44 @@ const KEYS = {
   ACTIVE_CLASS_ID: 'math_lms_active_class_id_v1',
 };
 
-// Initialize Database with INITIAL_DATA if first time
+// Initialize Database with INITIAL_DATA if first time or upgrade old class codes to 6-digit numeric codes
 export const initDB = () => {
   if (!localStorage.getItem(KEYS.USERS)) {
     localStorage.setItem(KEYS.USERS, JSON.stringify(INITIAL_DATA.users));
   }
+  
   if (!localStorage.getItem(KEYS.CLASSES)) {
     localStorage.setItem(KEYS.CLASSES, JSON.stringify(INITIAL_DATA.classes));
+  } else {
+    // Migration: ensure class codes are converted to 6-digit numeric strings
+    try {
+      const existingClasses = JSON.parse(localStorage.getItem(KEYS.CLASSES)) || [];
+      let updated = false;
+      const migrated = existingClasses.map((cls) => {
+        if (cls.code === 'MATH12-A1') {
+          updated = true;
+          return { ...cls, code: '839201' };
+        }
+        if (cls.code === 'MATH12-A2') {
+          updated = true;
+          return { ...cls, code: '572910' };
+        }
+        // If code is not 6 digits, generate a 6-digit numeric code
+        if (!/^\d{6}$/.test(cls.code)) {
+          updated = true;
+          return { ...cls, code: Math.floor(100000 + Math.random() * 900000).toString() };
+        }
+        return cls;
+      });
+
+      if (updated) {
+        localStorage.setItem(KEYS.CLASSES, JSON.stringify(migrated));
+      }
+    } catch {
+      localStorage.setItem(KEYS.CLASSES, JSON.stringify(INITIAL_DATA.classes));
+    }
   }
+
   if (!localStorage.getItem(KEYS.STUDENTS)) {
     localStorage.setItem(KEYS.STUDENTS, JSON.stringify(INITIAL_DATA.students));
   }

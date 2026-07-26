@@ -50,7 +50,7 @@ export default function Navbar({
     setJoinError('');
     setJoinSuccess('');
     if (!joinClassCodeInput.trim()) {
-      setJoinError('Vui lòng nhập Mã lớp hoặc ID Lớp học.');
+      setJoinError('Vui lòng nhập Mã Lớp 6 chữ số.');
       return;
     }
 
@@ -85,7 +85,7 @@ export default function Navbar({
           </Box>
           {currentClass?.code && (
             <Chip
-              label={`ID/Mã Lớp: ${currentClass.code}`}
+              label={`Mã Lớp (6 số): ${currentClass.code}`}
               size="small"
               color="primary"
               variant="outlined"
@@ -107,7 +107,7 @@ export default function Navbar({
             >
               {classes.map((cls) => (
                 <MenuItem key={cls.id} value={cls.id}>
-                  {cls.name} ({cls.code})
+                  {cls.name} (Mã 6 số: {cls.code})
                 </MenuItem>
               ))}
             </Select>
@@ -124,12 +124,12 @@ export default function Navbar({
                 disableElevation
                 sx={{ borderRadius: 5, px: 2, whiteSpace: 'nowrap' }}
               >
-                Tạo Lớp Học
+                Tạo Lớp Học Mới
               </Button>
             </Tooltip>
           )}
 
-          {/* Student Button: Join Class with ID */}
+          {/* Student Button: Join Class with 6-digit Code */}
           {!isAdmin && (
             <Button
               variant="contained"
@@ -140,7 +140,7 @@ export default function Navbar({
               disableElevation
               sx={{ borderRadius: 5, px: 2, whiteSpace: 'nowrap' }}
             >
-              + Tham Gia Lớp Bằng ID
+              + Tham Gia Lớp Bằng Mã 6 Số
             </Button>
           )}
         </Box>
@@ -193,19 +193,19 @@ export default function Navbar({
 
       {/* Student Join Class Modal */}
       <Dialog open={openJoinModal} onClose={() => setOpenJoinModal(false)} maxWidth="xs" fullWidth>
-        <DialogTitle fontWeight="bold">Tham Gia Lớp Học Bằng ID / Mã Lớp</DialogTitle>
+        <DialogTitle fontWeight="bold">Tham Gia Lớp Học Bằng Mã Lớp (6 Số)</DialogTitle>
         <DialogContent>
           <Box display="flex" flexDirection="column" gap={2} sx={{ pt: 1 }}>
             {joinError && <Alert severity="error">{joinError}</Alert>}
             {joinSuccess && <Alert severity="success">{joinSuccess}</Alert>}
 
             <Typography variant="body2" color="text.secondary">
-              Nhập mã ID Lớp Học do Thầy giáo cung cấp (VD: <strong>MATH12-A1</strong> hoặc <strong>MATH12-A2</strong>):
+              Nhập Mã Lớp Học gồm 6 chữ số do Thầy giáo cung cấp (VD: <strong>839201</strong> hoặc <strong>572910</strong>):
             </Typography>
 
             <TextField
-              label="Mã Lớp Học (ID)"
-              placeholder="VD: MATH12-A2"
+              label="Mã Lớp Học (6 Chữ Số)"
+              placeholder="VD: 839201"
               fullWidth
               value={joinClassCodeInput}
               onChange={(e) => setJoinClassCodeInput(e.target.value)}
@@ -216,7 +216,7 @@ export default function Navbar({
         <DialogActions sx={{ p: 2 }}>
           <Button onClick={() => setOpenJoinModal(false)}>Hủy</Button>
           <Button variant="contained" onClick={handleJoinSubmit} disableElevation>
-            Xác Nhận Tham Gia
+            Xác Nhận Tham Gia Lớp
           </Button>
         </DialogActions>
       </Dialog>

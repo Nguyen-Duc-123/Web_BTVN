@@ -84,14 +84,14 @@ export const INITIAL_DATA = {
     {
       id: 'class-12a1',
       name: 'Lớp Toán 12 A1 - Chuyên Đề Thi THPTQG 2026',
-      code: 'MATH12-A1',
+      code: '839201',
       teacherName: 'Thầy Nguyễn Đức',
       studentIds: ['st-1', 'st-2', 'st-3', 'st-4', 'st-5'],
     },
     {
       id: 'class-12a2',
       name: 'Lớp Toán 12 A2 - Nâng Cao Hình Học OXYZ',
-      code: 'MATH12-A2',
+      code: '572910',
       teacherName: 'Thầy Nguyễn Đức',
       studentIds: ['st-1', 'st-4'],
     },

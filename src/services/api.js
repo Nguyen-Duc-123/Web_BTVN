@@ -1,6 +1,19 @@
 import { dbService } from './db';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+// Computer LAN Wi-Fi IP address for cross-device access (Mobile phones on same Wi-Fi)
+const getApiBaseUrl = () => {
+  if (typeof window !== 'undefined') {
+    const hostname = window.location.hostname;
+    // If accessing via local IP directly
+    if (hostname !== 'localhost' && hostname !== '127.0.0.1' && !hostname.endsWith('.github.io')) {
+      return `http://${hostname}:5000/api`;
+    }
+  }
+  // Default computer Wi-Fi IP address
+  return 'http://192.168.1.11:5000/api';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 export const apiService = {
   // Check if MySQL Backend Server is running
@@ -11,10 +24,18 @@ export const apiService = {
         const data = await res.json();
         return data.status === 'OK';
       }
-      return false;
-    } catch {
-      return false;
-    }
+    } catch {}
+
+    // Retry localhost fallback
+    try {
+      const res = await fetch(`http://localhost:5000/api/health`);
+      if (res.ok) {
+        const data = await res.json();
+        return data.status === 'OK';
+      }
+    } catch {}
+
+    return false;
   },
 
   // Auth: Login
@@ -28,11 +49,13 @@ export const apiService = {
       if (res.ok) {
         const data = await res.json();
         if (data.success) return data.user;
+        throw new Error(data.message || 'Đăng nhập thất bại!');
       }
-    } catch {
-      // Fallback to local DB
+    } catch (err) {
+      if (err.message && !err.message.includes('fetch')) throw err;
     }
 
+    // Fallback to local DB
     const users = dbService.getUsers();
     const user = users.find(
       (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password

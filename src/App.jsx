@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ThemeProvider, CssBaseline, Box } from '@mui/material';
 import { googleTheme } from './theme/googleTheme';
 import { dbService } from './services/db';
+import { apiService } from './services/api';
 import Navbar from './components/Navbar';
 import AdminView from './components/AdminView';
 import StudentView from './components/StudentView';
@@ -13,12 +14,32 @@ const generate6DigitCode = () => {
 };
 
 export default function App() {
-  // Load initial data from Database Service (localStorage)
+  // Load initial data from Database Service (localStorage / API)
   const [users, setUsers] = useState(() => dbService.getUsers());
   const [classes, setClasses] = useState(() => dbService.getClasses());
   const [students, setStudents] = useState(() => dbService.getStudents());
   const [sessions, setSessions] = useState(() => dbService.getSessions());
   const [submissions, setSubmissions] = useState(() => dbService.getSubmissions());
+
+  // Sync with MySQL Backend Server when connected
+  useEffect(() => {
+    const loadBackendData = async () => {
+      try {
+        const isOnline = await apiService.checkBackendStatus();
+        if (isOnline) {
+          const remoteClasses = await apiService.getClasses();
+          if (remoteClasses && remoteClasses.length > 0) {
+            setClasses(remoteClasses);
+          }
+          const remoteSessions = await apiService.getSessions();
+          if (remoteSessions && remoteSessions.length > 0) {
+            setSessions(remoteSessions);
+          }
+        }
+      } catch (err) {}
+    };
+    loadBackendData();
+  }, []);
 
   // Authentication State: persist in Database to survive F5 refresh
   const [currentUser, setCurrentUser] = useState(() => dbService.getAuthUser());

@@ -1,13 +1,15 @@
 import { dbService } from './db';
 
-// Render Cloud Backend HTTPS API URL
-const API_BASE_URL = 'https://web-btvn-api.onrender.com/api';
+// User's active Localtunnel HTTPS URL connecting to MySQL Express Backend
+const API_BASE_URL = 'https://seven-baboons-admire.loca.lt/api';
 
 export const apiService = {
   // Check if MySQL Backend Server is running
   checkBackendStatus: async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/health`);
+      const res = await fetch(`${API_BASE_URL}/health`, {
+        headers: { 'Bypass-Tunnel-Remainder': 'true' }
+      });
       if (res.ok) {
         const data = await res.json();
         return data.status === 'OK';
@@ -31,7 +33,10 @@ export const apiService = {
     try {
       const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Bypass-Tunnel-Remainder': 'true'
+        },
         body: JSON.stringify({ username, password }),
       });
       if (res.ok) {
@@ -57,7 +62,10 @@ export const apiService = {
     try {
       const res = await fetch(`${API_BASE_URL}/auth/register`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Bypass-Tunnel-Remainder': 'true'
+        },
         body: JSON.stringify(registerData),
       });
       if (res.ok) {
@@ -75,7 +83,9 @@ export const apiService = {
   // Classes: Fetch all
   getClasses: async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/classes`);
+      const res = await fetch(`${API_BASE_URL}/classes`, {
+        headers: { 'Bypass-Tunnel-Remainder': 'true' }
+      });
       if (res.ok) {
         return await res.json();
       }
@@ -88,7 +98,10 @@ export const apiService = {
     try {
       const res = await fetch(`${API_BASE_URL}/classes/join`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Bypass-Tunnel-Remainder': 'true'
+        },
         body: JSON.stringify({ studentId, classCode }),
       });
       if (res.ok) {
@@ -102,7 +115,9 @@ export const apiService = {
   // Sessions: Fetch all
   getSessions: async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/sessions`);
+      const res = await fetch(`${API_BASE_URL}/sessions`, {
+        headers: { 'Bypass-Tunnel-Remainder': 'true' }
+      });
       if (res.ok) {
         return await res.json();
       }
@@ -115,7 +130,10 @@ export const apiService = {
     try {
       const res = await fetch(`${API_BASE_URL}/submissions`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Bypass-Tunnel-Remainder': 'true'
+        },
         body: JSON.stringify(submissionData),
       });
       if (res.ok) {
